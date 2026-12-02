@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CategoryType {
+  EXPENSE
+  INCOME
+}
+
+enum TransactionSource {
+  MANUAL
+  CSV
+  OCR
+  RECURRING
+}
+
+enum BudgetPeriod {
+  WEEKLY
+  MONTHLY
+}
+
+enum AccountType {
+  CASH
+  BANK
+  CREDIT_CARD
+  WALLET
+  OTHER
+}
+
+model User {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  password       String
+  name           String?
+  currency       String           @default("INR")
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  accounts       Account[]
+  categories     Category[]
+  transactions   Transaction[]
+  budgets        Budget[]
+  recurringRules RecurringRule[]
+  notifications  Notification[]
+}
+
+model Account {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  type         AccountType   @default(CASH)
+  currency     String        @default("INR")
+  balance      Decimal       @default(0) @db.Decimal(14, 2)
+  transactions Transaction[]
+}
+
+model Category {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  type         CategoryType
+  icon         String?
+  transactions Transaction[]
+  budgets      Budget[]
+  recurringRules RecurringRule[]
+
+  @@unique([userId, name, type])
+}
+
+model Transaction {
+  id          String            @id @default(cuid())
+  userId      String
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId   String?
+  account     Account?          @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  amount      Decimal           @db.Decimal(14, 2)
+  currency    String            @default("INR")
+  amountBase  Decimal           @db.Decimal(14, 2)
+  type        CategoryType      @default(EXPENSE)
+  description String?
+  categoryId  String?
+  category    Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  date        DateTime
+  source      TransactionSource @default(MANUAL)
+  recurringId String?
+  recurring   RecurringRule?    @relation(fields: [recurringId], references: [id], onDelete: SetNull)
+  createdAt   DateTime          @default(now())
+
+  @@index([userId, date])
+  @@index([categoryId])
+  @@index([accountId])
+}
+
+model Budget {
+  id         String       @id @default(cuid())
+  userId     String
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId String?
+  category   Category?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  period     BudgetPeriod
+  amount     Decimal      @db.Decimal(14, 2)
+  currency   String       @default("INR")
+  startOn    DateTime     @default(now())
+}
+
+model RecurringRule {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pattern     String
+  amount      Decimal      @db.Decimal(14, 2)
+  currency    String       @default("INR")
+  type        CategoryType @default(EXPENSE)
+  categoryId  String?
+  category    Category?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  description String?
+  nextRun     DateTime
+  active      Boolean      @default(true)
+  transactions Transaction[]
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("INFO")
+  read      Boolean  @default(false)
+  dedupeKey String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
