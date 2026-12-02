@@ -1,0 +1,43 @@
+AI-Enabled-Smart-Expense-Tracker/
+│
+├── apps/
+│   ├── api/
+│   │   ├── prisma/
+│   │   │   └── schema.prisma
+│   │   ├── src/
+│   │   │   ├── config/
+│   │   │   ├── middleware/
+│   │   │   ├── routes/
+│   │   │   ├── utils/
+│   │   │   ├── app.js
+│   │   │   ├── server.js
+│   │   │   ├── worker.js
+│   │   │   └── budgetAlerts.js
+│   │   ├── tests/
+│   │   ├── Dockerfile
+│   │   ├── package.json
+│   │   └── .env.example
+│   │
+│   └── web/
+│       ├── public/
+│       ├── src/
+│       │   ├── components/
+│       │   ├── pages/
+│       │   ├── services/
+│       │   ├── App.jsx
+│       │   ├── App.test.jsx
+│       │   ├── main.jsx
+│       │   ├── index.css
+│       │   └── registerSW.js
+│       ├── Dockerfile
+│       ├── index.html
+│       ├── package.json
+│       └── vite.config.js
+│
+├── data/
+│   └── sample-transactions.csv
+│
+├── docker-compose.yml
+├── .gitignore
+├── .env.example
+└── README.md
