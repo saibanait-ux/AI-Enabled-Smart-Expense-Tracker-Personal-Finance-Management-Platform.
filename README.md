@@ -38,35 +38,23 @@ Smart_Expense_Tracker/
     ├── financial_overview.png
     ├── category_expenses.png
     └── financial_report.txt
-📸 Project Screenshots
 
-Screenshot 1
+## 📸 Project Screenshots
 
-"Project Screenshot 1" (IMG_20261202_204626.jpg)
+![Screenshot 1](IMG_20261202_204626.jpg)
 
-Screenshot 2
+![Screenshot 2](IMG_20261202_204836.jpg)
 
-"Project Screenshot 2" (IMG_20261202_204836.jpg)
+![Screenshot 3](IMG_20261202_204848.jpg)
 
-Screenshot 3
+![Screenshot 4](IMG_20261202_204900.jpg)
 
-"Project Screenshot 3" (IMG_20261202_204848.jpg)
+![Screenshot 5](IMG_20261202_204912.jpg)
 
-Screenshot 4
+![Screenshot 6](IMG_20261202_204926.jpg)
 
-"Project Screenshot 4" (IMG_20261202_204900.jpg)
+![Screenshot 7](IMG_20261202_204941.jpg)
 
-Screenshot 5
-
-"Project Screenshot 5" (IMG_20261202_204912.jpg)
-
-Screenshot 6
-
-"Project Screenshot 6" (IMG_20261202_204926.jpg)
-
-Screenshot 7
-
-"Project Screenshot 7" (IMG_20261202_204941.jpg)
 ▶️ How to Run
 
 1. Install Python or open Pydroid 3 on Android.
