@@ -1,0 +1,8 @@
+date,description,amount,type,currency
+2026-12-01,Monthly Groceries,1500,EXPENSE,INR
+2026-12-02,Electricity Bill,1200,EXPENSE,INR
+2026-12-03,Freelance Payment,5000,INCOME,INR
+2026-12-04,Restaurant,850,EXPENSE,INR
+2026-12-05,Transport,400,EXPENSE,INR
+2026-12-06,Monthly Salary,25000,INCOME,INR
+2026-12-07,Shopping Online,1800,EXPENSE,INR
